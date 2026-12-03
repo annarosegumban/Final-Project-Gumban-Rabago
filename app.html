@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EssayMinder — Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="back-link">&larr; EssayMinder</a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item">Home</a>
+        <button class="nav-item active" data-view="write-view">Write Essay</button>
+        <button class="nav-item" data-view="topics-view">Writing Topics</button>
+        <button class="nav-item" data-view="progress-view">Progress</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- VIEW 1: Write Essay -->
+      <section id="write-view" class="view-section active">
+        <div class="view-header">
+          <h2>Write Essay</h2>
+          <p id="selected-topic-display" class="topic-badge">Topic: General Practice (Free Write)</p>
+        </div>
+
+        <!-- Basic Formatting Toolbar -->
+        <div class="editor-toolbar">
+          <button type="button" class="tool-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+          <button type="button" class="tool-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+          <button type="button" class="tool-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+          <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="Bullet List">&bull; List</button>
+          <button type="button" class="tool-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
+        </div>
+
+        <!-- Writing Area -->
+        <div id="essay-editor" class="essay-editor" contenteditable="true" data-placeholder="Start writing your essay here..."></div>
+
+        <!-- Counters & Action Buttons -->
+        <div class="editor-footer">
+          <div class="counters">
+            <span>Words: <strong id="word-count">0</strong></span>
+            <span>Characters: <strong id="char-count">0</strong></span>
+          </div>
+          <div class="action-buttons">
+            <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            <button type="button" id="submit-btn" class="btn btn-primary">Submit &amp; Check</button>
+          </div>
+        </div>
+
+        <!-- Feedback Panel -->
+        <div id="feedback-box" class="feedback-box hidden">
+          <h3>Writing Feedback &amp; Reminders</h3>
+          <ul id="feedback-list"></ul>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Writing Topics -->
+      <section id="topics-view" class="view-section">
+        <div class="view-header">
+          <h2>Essay Writing Topics</h2>
+          <input type="text" id="topic-search" class="search-input" placeholder="Search topics...">
+        </div>
+        <div id="topics-list" class="topics-grid"></div>
+      </section>
+
+      <!-- VIEW 3: Progress -->
+      <section id="progress-view" class="view-section">
+        <div class="view-header">
+          <h2>View Progress</h2>
+          <button type="button" id="clear-history-btn" class="btn btn-secondary btn-sm">Clear History</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Essays Completed</span>
+            <strong id="total-essays" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Words Written</span>
+            <strong id="total-words" class="stat-value">0</strong>
+          </div>
+        </div>
+        <h3>Submitted Essays</h3>
+        <div id="history-list" class="history-list">
+          <p class="empty-msg">No essays submitted yet. Write and submit an essay to track your progress!</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
