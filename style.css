@@ -833,3 +833,53 @@ footer {
     flex-direction: column;
   }
 }
+
+/* GUEST LOGIN BOX */
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f1f5f9;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 30px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+}
+
+.auth-card h1 {
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.auth-card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.logo-badge.large {
+    display: inline-block;
+    font-size: 24px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 13px;
+}
+
+.auth-note {
+    font-size: 13px;
+    margin-top: 18px;
+}

@@ -1,1009 +1,347 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EssayMinder - Essay Writing Practice</title>
-
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --radius: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 0 20px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    button {
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    /* GUEST LOGIN */
-
-    .auth-wrapper {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .auth-card {
-      background: white;
-      width: 100%;
-      max-width: 430px;
-      padding: 40px 30px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-    }
-
-    .logo-badge {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .logo-badge.large {
-      font-size: 22px;
-      padding: 12px 16px;
-      margin-bottom: 15px;
-    }
-
-    .auth-card h1 {
-      margin-bottom: 10px;
-    }
-
-    .auth-card p {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .auth-note {
-      font-size: 13px;
-      margin-top: 15px;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      background: white;
-      border-bottom: 1px solid var(--border);
-      padding: 15px 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand h1 {
-      font-size: 22px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 9px 13px;
-      border-radius: 8px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .nav-btn.active {
-      background: #eff6ff;
-      color: var(--primary);
-      border-color: #bfdbfe;
-    }
-
-    .user-menu {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-badge {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    /* GENERAL BUTTONS */
-
-    .btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: white;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 13px;
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-
-    /* PAGE VIEWS */
-
-    .view {
-      padding: 30px 0 60px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-
-    .section-header h2 {
-      font-size: 25px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-    }
-
-    /* SEARCH */
-
-    .search-box {
-      display: flex;
-      gap: 8px;
-    }
-
-    .search-box input {
-      width: 280px;
-      padding: 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    /* FILTERS */
-
-    .category-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 25px;
-    }
-
-    .filter-pill {
-      background: white;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 15px;
-      border-radius: 20px;
-      font-weight: 600;
-    }
-
-    .filter-pill.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    /* TOPIC CARDS */
-
-    .topics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .topic-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .topic-card h3 {
-      margin: 8px 0;
-      font-size: 18px;
-    }
-
-    .topic-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .topic-tag {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .tag-Love {
-      background: #fce7f3;
-      color: #be185d;
-    }
-
-    .tag-Stress {
-      background: #fef3c7;
-      color: #b45309;
-    }
-
-    .tag-Challenges {
-      background: #ede9fe;
-      color: #6d28d9;
-    }
-
-    .tag-Science {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .tag-Technology {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .empty-state {
-      background: white;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      text-align: center;
-      padding: 35px;
-      margin-top: 20px;
-    }
-
-    /* EDITOR */
-
-    .editor-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .save-status {
-      color: var(--success);
-      font-size: 13px;
-    }
-
-    .prompt-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 22px;
-    }
-
-    .prompt-label {
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    .prompt-banner h2 {
-      margin: 5px 0;
-    }
-
-    .prompt-banner p {
-      color: var(--muted);
-    }
-
-    .editor-title-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .editor-title-card label,
-    .editor-card label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .editor-title-card input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-    }
-
-    .editor-layout {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 22px;
-    }
-
-    .editor-sections {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .editor-card,
-    .sidebar-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      resize: vertical;
-    }
-
-    .editor-actions {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .editor-sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .sidebar-card h3 {
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: var(--bg);
-      padding: 14px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .stat-value {
-      display: block;
-      color: var(--primary);
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .feedback-list {
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .feedback-list li {
-      margin-bottom: 8px;
-    }
-
-    .review-result {
-      margin-top: 15px;
-      padding: 12px;
-      background: #eff6ff;
-      border-radius: 8px;
-    }
-
-    /* PROGRESS DASHBOARD */
-
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      margin-bottom: 25px;
-    }
-
-    .progress-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .progress-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .progress-number {
-      color: var(--primary);
-      font-size: 30px;
-      font-weight: bold;
-      margin-top: 5px;
-    }
-
-    .goal-card,
-    .history-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .goal-bar {
-      height: 12px;
-      background: #e2e8f0;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-
-    .goal-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      border-radius: 20px;
-      transition: width 0.3s ease;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding: 15px 0;
-    }
-
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .history-item p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .history-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 820px) {
-      .editor-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-content {
-        justify-content: center;
-      }
-
-      .search-box {
-        width: 100%;
-      }
-
-      .search-box input {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .section-header h2 {
-        font-size: 21px;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .editor-actions {
-        flex-direction: column;
-      }
-
-      .editor-actions .btn {
-        width: 100%;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EssayMinder - Essay Writing Practice</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- GUEST ENTRY PAGE -->
+    <!-- GUEST LOGIN -->
+    <section id="auth-view" class="auth-wrapper">
+        <div class="auth-card">
+            <span class="logo-badge large">EM</span>
 
-  <section id="auth-view" class="auth-wrapper">
-    <div class="auth-card">
-      <span class="logo-badge large">EM</span>
+            <h1>Welcome to EssayMinder</h1>
 
-      <h1>Welcome to EssayMinder</h1>
+            <p>
+                Your personal space to practice writing,
+                organize your ideas, and improve your essays.
+            </p>
 
-      <p>
-        Your personal space to practice writing,
-        organize your ideas, and improve your essays.
-      </p>
+            <button id="guest-signin-btn" type="button"
+                class="btn btn-primary btn-full">
+                Continue as Guest
+            </button>
 
-      <button
-        id="guest-signin-btn"
-        type="button"
-        class="btn btn-primary btn-full">
-        Continue as Guest
-      </button>
+            <p class="auth-note">
+                Your drafts are saved locally in your browser.
+            </p>
+        </div>
+    </section>
 
-      <p class="auth-note">
-        Your drafts are saved locally in your browser.
-      </p>
+    <!-- MAIN APPLICATION -->
+    <div id="app-shell" class="hidden">
+
+        <!-- NAVIGATION -->
+        <header class="navbar">
+            <div class="container nav-content">
+
+                <div class="brand">
+                    <span class="logo-badge">EM</span>
+                    <h1>EssayMinder</h1>
+                </div>
+
+                <nav class="nav-links">
+                    <button id="nav-dashboard" class="nav-btn active">
+                        Dashboard
+                    </button>
+
+                    <button id="nav-editor" class="nav-btn">
+                        Writing Editor
+                    </button>
+
+                    <button id="nav-progress" class="nav-btn">
+                        Progress
+                    </button>
+                </nav>
+
+                <div class="user-menu">
+                    <span class="user-badge">Guest</span>
+                    <button id="signout-btn" class="btn btn-secondary btn-sm">
+                        Exit
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="container">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard-view" class="view">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Welcome to EssayMinder!</h2>
+                        <p>
+                            Choose a writing topic and start improving your essay skills.
+                        </p>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="topic-search"
+                            placeholder="Search writing topics...">
+
+                        <button id="reset-search-btn"
+                            class="btn btn-secondary hidden">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div id="category-filters" class="category-filters">
+                    <button class="filter-pill active" data-category="All">
+                        All Topics
+                    </button>
+
+                    <button class="filter-pill" data-category="Love">
+                        Love
+                    </button>
+
+                    <button class="filter-pill" data-category="Stress">
+                        Stress
+                    </button>
+
+                    <button class="filter-pill" data-category="Challenges">
+                        Challenges
+                    </button>
+
+                    <button class="filter-pill" data-category="Science">
+                        Science
+                    </button>
+
+                    <button class="filter-pill" data-category="Technology">
+                        Technology
+                    </button>
+                </div>
+
+                <div id="topics-grid" class="topics-grid"></div>
+
+                <div id="topics-empty-state" class="empty-state hidden">
+                    <p id="empty-state-message">
+                        No matching topics found.
+                    </p>
+
+                    <button id="empty-reset-btn" class="btn btn-primary">
+                        View All Topics
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- WRITING EDITOR -->
+            <section id="editor-view" class="view hidden">
+
+                <div class="editor-topbar">
+                    <button id="back-to-dashboard" class="btn btn-secondary">
+                        ← Back to Dashboard
+                    </button>
+
+                    <span id="save-status" class="save-status">
+                        Draft auto-saved
+                    </span>
+                </div>
+
+                <div class="prompt-banner">
+                    <span id="active-topic-category" class="prompt-label">
+                        Selected Topic
+                    </span>
+
+                    <h2 id="active-topic-title">
+                        General Practice
+                    </h2>
+
+                    <p id="active-topic-desc">
+                        Organize your thoughts into an introduction, body, and conclusion.
+                    </p>
+                </div>
+
+                <div class="editor-title-card">
+                    <label for="essay-title">Essay Title</label>
+
+                    <input type="text" id="essay-title"
+                        placeholder="Enter your essay title...">
+                </div>
+
+                <div class="editor-layout">
+
+                    <div class="editor-sections">
+
+                        <div class="editor-card">
+                            <label for="intro-input">1. Introduction</label>
+
+                            <textarea id="intro-input" rows="5"
+                                placeholder="Introduce your topic and write your thesis statement..."></textarea>
+                        </div>
+
+                        <div class="editor-card">
+                            <label for="body-input">2. Body Paragraphs</label>
+
+                            <textarea id="body-input" rows="9"
+                                placeholder="Explain your main ideas and provide supporting examples..."></textarea>
+                        </div>
+
+                        <div class="editor-card">
+                            <label for="conclusion-input">3. Conclusion</label>
+
+                            <textarea id="conclusion-input" rows="5"
+                                placeholder="Summarize your ideas and write your final thoughts..."></textarea>
+                        </div>
+
+                        <div class="editor-actions">
+                            <button id="clear-draft-btn" class="btn btn-danger">
+                                Clear Draft
+                            </button>
+
+                            <button id="review-essay-btn" class="btn btn-secondary">
+                                Review Essay
+                            </button>
+
+                            <button id="save-essay-btn" class="btn btn-primary">
+                                Finish & Save Essay
+                            </button>
+                        </div>
+
+                        <div id="review-result" class="review-result hidden"></div>
+
+                    </div>
+
+                    <!-- SIDEBAR -->
+                    <aside class="editor-sidebar">
+
+                        <div class="sidebar-card">
+                            <h3>Live Writing Statistics</h3>
+
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <span id="word-count" class="stat-value">0</span>
+                                    <span class="stat-label">Words</span>
+                                </div>
+
+                                <div class="stat-box">
+                                    <span id="char-count" class="stat-value">0</span>
+                                    <span class="stat-label">Characters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Paragraph Guide</h3>
+
+                            <ul class="feedback-list">
+                                <li>Introduction: Introduce your topic and main idea.</li>
+                                <li>Body: Explain your points with examples.</li>
+                                <li>Conclusion: Summarize your main ideas.</li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Writing & Grammar Reminders</h3>
+
+                            <ul id="feedback-list" class="feedback-list">
+                                <li>Start writing to receive helpful reminders.</li>
+                            </ul>
+                        </div>
+
+                    </aside>
+                </div>
+            </section>
+
+            <!-- PROGRESS -->
+            <section id="progress-view" class="view hidden">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Your Writing Progress</h2>
+                        <p>
+                            Track your completed essays and writing activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="progress-grid">
+
+                    <div class="progress-card">
+                        <p>Completed Essays</p>
+                        <div id="dashboard-completed" class="progress-number">0</div>
+                    </div>
+
+                    <div class="progress-card">
+                        <p>Total Words Written</p>
+                        <div id="dashboard-words" class="progress-number">0</div>
+                    </div>
+
+                    <div class="progress-card">
+                        <p>Saved Drafts</p>
+                        <div id="dashboard-drafts" class="progress-number">0</div>
+                    </div>
+
+                </div>
+
+                <div class="progress-grid">
+
+                    <div class="progress-card">
+                        <p>Completed Essays</p>
+                        <div id="progress-completed" class="progress-number">0</div>
+                    </div>
+
+                    <div class="progress-card">
+                        <p>Total Words</p>
+                        <div id="progress-words" class="progress-number">0</div>
+                    </div>
+
+                    <div class="progress-card">
+                        <p>Average Words per Essay</p>
+                        <div id="progress-average" class="progress-number">0</div>
+                    </div>
+
+                </div>
+
+                <div class="goal-card">
+                    <h3>Writing Goal</h3>
+
+                    <p id="goal-text">
+                        Keep writing to reach your goal!
+                    </p>
+
+                    <div class="goal-bar">
+                        <div id="goal-progress" class="goal-fill"></div>
+                    </div>
+                </div>
+
+                <!-- ESSAY HISTORY -->
+                <div class="history-card">
+                    <h3>Essay History</h3>
+
+                    <p style="color: var(--muted); margin-bottom: 15px;">
+                        Review or delete your previously completed essays.
+                    </p>
+
+                    <div id="history-list"></div>
+
+                    <div id="history-empty" class="empty-state hidden">
+                        <p>No completed essays yet.</p>
+
+                        <button id="history-start-btn" class="btn btn-primary">
+                            Start Writing
+                        </button>
+                    </div>
+                </div>
+
+                <button id="progress-write-btn" class="btn btn-primary">
+                    Write a New Essay
+                </button>
+
+            </section>
+
+        </main>
     </div>
-  </section>
-
-  <!-- MAIN APPLICATION -->
-
-  <div id="app-shell" class="hidden">
-
-    <!-- NAVIGATION BAR -->
-
-    <header class="navbar">
-      <div class="container nav-content">
-
-        <div class="brand">
-          <span class="logo-badge">EM</span>
-          <h1>EssayMinder</h1>
-        </div>
-
-        <nav class="nav-links">
-          <button id="nav-dashboard" class="nav-btn active">
-            Dashboard
-          </button>
-
-          <button id="nav-editor" class="nav-btn">
-            Writing Editor
-          </button>
-
-          <button id="nav-progress" class="nav-btn">
-            Progress
-          </button>
-        </nav>
-
-        <div class="user-menu">
-          <span class="user-badge">Guest</span>
-
-          <button id="signout-btn" class="btn btn-secondary btn-sm">
-            Exit
-          </button>
-        </div>
-
-      </div>
-    </header>
-
-    <main class="container">
-
-      <!-- DASHBOARD PAGE -->
-
-      <section id="dashboard-view" class="view">
-
-        <div class="section-header">
-          <div>
-            <h2>Welcome to EssayMinder!</h2>
-
-            <p>
-              Choose a writing topic and start improving your essay skills.
-            </p>
-          </div>
-
-          <div class="search-box">
-            <input
-              type="text"
-              id="topic-search"
-              placeholder="Search writing topics...">
-
-            <button
-              id="reset-search-btn"
-              class="btn btn-secondary hidden">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <div id="category-filters" class="category-filters">
-
-          <button class="filter-pill active" data-category="All">
-            All Topics
-          </button>
-
-          <button class="filter-pill" data-category="Love">
-            Love
-          </button>
-
-          <button class="filter-pill" data-category="Stress">
-            Stress
-          </button>
-
-          <button class="filter-pill" data-category="Challenges">
-            Challenges
-          </button>
-
-          <button class="filter-pill" data-category="Science">
-            Science
-          </button>
-
-          <button class="filter-pill" data-category="Technology">
-            Technology
-          </button>
-
-        </div>
-
-        <div id="topics-grid" class="topics-grid"></div>
-
-        <div id="topics-empty-state" class="empty-state hidden">
-          <p id="empty-state-message">
-            No matching topics found.
-          </p>
-
-          <button id="empty-reset-btn" class="btn btn-primary">
-            View All Topics
-          </button>
-        </div>
-
-      </section>
-
-      <!-- WRITING EDITOR PAGE -->
-
-      <section id="editor-view" class="view hidden">
-
-        <div class="editor-topbar">
-
-          <button id="back-to-dashboard" class="btn btn-secondary">
-            ← Back to Dashboard
-          </button>
-
-          <span id="save-status" class="save-status">
-            Draft auto-saved
-          </span>
-
-        </div>
-
-        <div class="prompt-banner">
-
-          <span id="active-topic-category" class="prompt-label">
-            Selected Topic
-          </span>
-
-          <h2 id="active-topic-title">
-            General Practice
-          </h2>
-
-          <p id="active-topic-desc">
-            Organize your thoughts into an introduction, body, and conclusion.
-          </p>
-
-        </div>
-
-        <div class="editor-title-card">
-          <label for="essay-title">Essay Title</label>
-
-          <input
-            type="text"
-            id="essay-title"
-            placeholder="Enter your essay title...">
-        </div>
-
-        <div class="editor-layout">
-
-          <!-- ESSAY WRITING SECTIONS -->
-
-          <div class="editor-sections">
-
-            <div class="editor-card">
-              <label for="intro-input">
-                1. Introduction
-              </label>
-
-              <textarea
-                id="intro-input"
-                rows="5"
-                placeholder="Introduce your topic and write your thesis statement...">
-              </textarea>
-            </div>
-
-            <div class="editor-card">
-              <label for="body-input">
-                2. Body Paragraphs
-              </label>
-
-              <textarea
-                id="body-input"
-                rows="9"
-                placeholder="Explain your main ideas and provide supporting examples...">
-              </textarea>
-            </div>
-
-            <div class="editor-card">
-              <label for="conclusion-input">
-                3. Conclusion
-              </label>
-
-              <textarea
-                id="conclusion-input"
-                rows="5"
-                placeholder="Summarize your ideas and write your final thoughts...">
-              </textarea>
-            </div>
-
-            <div class="editor-actions">
-
-              <button id="clear-draft-btn" class="btn btn-danger">
-                Clear Draft
-              </button>
-
-              <button id="review-essay-btn" class="btn btn-secondary">
-                Review Essay
-              </button>
-
-              <button id="save-essay-btn" class="btn btn-primary">
-                Finish & Save Essay
-              </button>
-
-            </div>
-
-            <div id="review-result" class="review-result hidden"></div>
-
-          </div>
-
-          <!-- EDITOR SIDEBAR -->
-
-          <aside class="editor-sidebar">
-
-            <div class="sidebar-card">
-
-              <h3>Live Writing Statistics</h3>
-
-              <div class="stats-grid">
-
-                <div class="stat-box">
-                  <span id="word-count" class="stat-value">0</span>
-                  <span class="stat-label">Words</span>
-                </div>
-
-                <div class="stat-box">
-                  <span id="char-count" class="stat-value">0</span>
-                  <span class="stat-label">Characters</span>
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="sidebar-card">
-
-              <h3>Paragraph Guide</h3>
-
-              <ul class="feedback-list">
-                <li>Introduction: Introduce your topic and main idea.</li>
-                <li>Body: Explain your points with examples.</li>
-                <li>Conclusion: Summarize your main ideas.</li>
-              </ul>
-
-            </div>
-
-            <div class="sidebar-card">
-
-              <h3>Writing & Grammar Reminders</h3>
-
-              <ul id="feedback-list" class="feedback-list">
-                <li>
-                  Start writing to receive helpful reminders.
-                </li>
-              </ul>
-
-            </div>
-
-          </aside>
-
-        </div>
-
-      </section>
-
-      <!-- PROGRESS PAGE -->
-
-      <section id="progress-view" class="view hidden">
-
-        <div class="section-header">
-          <div>
-            <h2>Your Writing Progress</h2>
-
-            <p>
-              Track your completed essays and writing activities.
-            </p>
-          </div>
-        </div>
-
-        <div class="progress-grid">
-
-          <div class="progress-card">
-            <p>Completed Essays</p>
-            <div id="dashboard-completed" class="progress-number">0</div>
-          </div>
-
-          <div class="progress-card">
-            <p>Total Words Written</p>
-            <div id="dashboard-words" class="progress-number">0</div>
-          </div>
-
-          <div class="progress-card">
-            <p>Saved Drafts</p>
-            <div id="dashboard-drafts" class="progress-number">0</div>
-          </div>
-
-        </div>
-
-        <div class="progress-grid">
-
-          <div class="progress-card">
-            <p>Completed Essays</p>
-            <div id="progress-completed" class="progress-number">0</div>
-          </div>
-
-          <div class="progress-card">
-            <p>Total Words</p>
-            <div id="progress-words" class="progress-number">0</div>
-          </div>
-
-          <div class="progress-card">
-            <p>Average Words per Essay</p>
-            <div id="progress-average" class="progress-number">0</div>
-          </div>
-
-        </div>
-
-        <div class="goal-card">
-
-          <h3>Writing Goal</h3>
-
-          <p id="goal-text">
-            Keep writing to reach your goal!
-          </p>
-
-          <div class="goal-bar">
-            <div id="goal-progress" class="goal-fill"></div>
-          </div>
-
-        </div>
-
-        <!-- ESSAY HISTORY -->
-
-        <div class="history-card">
-
-          <h3>Essay History</h3>
-
-          <p style="color: var(--muted); margin-bottom: 15px;">
-            Review or delete your previously completed essays.
-          </p>
-
-          <div id="history-list"></div>
-
-          <div id="history-empty" class="empty-state hidden">
-            <p>No completed essays yet.</p>
-
-            <button
-              id="history-start-btn"
-              class="btn btn-primary">
-              Start Writing
-            </button>
-          </div>
-
-        </div>
-
-        <button id="progress-write-btn" class="btn btn-primary">
-          Write a New Essay
-        </button>
-
-      </section>
-
-    </main>
-
-  </div>
-
-  <!-- CONNECT JAVASCRIPT FILE -->
-
-  <script src="script.js" defer></script>
 
 </body>
 </html>
